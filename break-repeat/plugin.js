@@ -137,6 +137,19 @@ function appendUser(list,text,kind) {
   if(kind==='gemini')list.push({role:'user',parts:[{text}]});
   else list.push({role:'user',content:text});
 }
+// UTF-8 byte length, which is what the host measures. JS string length counts
+// UTF-16 code units, so non-ASCII text would otherwise look smaller than it is.
+function utf8Length(s) {
+  let n = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c < 0x80) n += 1;
+    else if (c < 0x800) n += 2;
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length && s.charCodeAt(i + 1) >= 0xdc00 && s.charCodeAt(i + 1) <= 0xdfff) { n += 4; i++; }
+    else n += 3;
+  }
+  return n;
+}
 function request({body,context}) {
   let format=context&&context.formats?context.formats.current:null;
   let payload;try {payload=json.parseLossless(encoding.decode(body));}catch(_){return;}
@@ -148,6 +161,12 @@ function request({body,context}) {
   else if(format==='openai_responses')appendUser(payload.input,reminder,'responses');
   else if(format==='openai')appendUser(payload.messages,reminder,'openai');
   else appendUser(payload.messages,reminder,'anthropic');
-  return {body:encoding.encode(json.stringifyLossless(payload))};
+  const out=json.stringifyLossless(payload);
+  // The reminder is a nicety, never worth failing the request over. A conversation
+  // already near the host's ceiling would cross it once the reminder is added, and
+  // an over-limit result is refused as a hook fault, so decline instead.
+  const limits=context&&context.limits;
+  if(limits&&typeof limits.bodyBytes==='number'&&utf8Length(out)>limits.bodyBytes)return;
+  return {body:encoding.encode(out)};
 }
 module.exports={request};
