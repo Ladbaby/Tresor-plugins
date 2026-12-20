@@ -1,6 +1,6 @@
 {
   "id": "codex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Speaks to the ChatGPT/Codex subscription backend the way the reference client does.",
   "api_version": 3,
   "entry": "plugin.js",

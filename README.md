@@ -6,15 +6,15 @@ JavaScript API V2 and V3 plugins for [Tresor](https://github.com/Ladbaby/Tresor)
 
 | Plugin | Version | Purpose |
 | --- | --- | --- |
-| `codex` | 1.0.0 | Speaks to the ChatGPT/Codex subscription backend the way the reference client does. |
+| `codex` | 1.0.1 | Speaks to the ChatGPT/Codex subscription backend the way the reference client does. |
 | `break-repeat` | 2.0.5 | Inserts a user reminder when the last three comparable assistant turns are identical; thinking/reasoning blocks are excluded from the comparison, the reminder merges into the trailing user turn, format detection is based on content shape, and a body past the host's published limits is skipped instead of failing the request. |
 | `fix-anthropic-system` | 2.0.1 | Moves system-role messages into Anthropic's top-level system field, preserving instruction groups and cache metadata. |
 | `fix-anthropic-usage` | 2.0.2 | Normalizes incomplete Anthropic usage blocks and synthesizes missing delta fields from the latest observed counters. |
 | `force-streaming` | 2.0.2 | Requests upstream SSE for buffered clients and reconstructs OpenAI, Anthropic, Responses, or Gemini JSON responses, preserving custom tools and part boundaries. |
 | `mask-sensitive` | 1.0.0 | Sends secrets and personal data to the provider as placeholders and puts the real values back in the reply, streams included. Values live only in the request's own state; a per-category schema turns masking on and off. |
-| `opencode-go` | 1.0.1 | Speaks to OpenCode Zen/Go gateways as OpenCode 1.19.0 does: synthesizes the `x-opencode-*` session/request headers with a stable per-conversation session id (engine KV store, atomic get-or-set), strips foreign session headers, and serves the free tier its streamed `bash`/`read` tool stubs with the `/zen`→`/inference` rewrite. |
+| `opencode-go` | 1.0.2 | Speaks to OpenCode Zen/Go gateways as OpenCode 1.19.0 does: synthesizes the `x-opencode-*` session/request headers with a stable per-conversation session id (engine KV store, atomic get-or-set), strips foreign session headers, and serves the free tier its streamed `bash`/`read` tool stubs with the `/zen`→`/inference` rewrite. |
 | `remove-thinking` | 2.0.2 | Removes thinking/reasoning response content while preserving visible content and tool inputs. |
-| `tresorbot/bridge` | 1.0.0 | Bridges a request to a TresorBot service and exposes that service's scoped durable-memory tools to the model. Requires rule step configuration. |
+| `tresorbot/bridge` | 1.1.0 | Bridges a request to a TresorBot service and exposes that service's scoped durable-memory tools to the model. Requires rule step configuration. |
 
 Use a Tresor build supporting plugin API V2 or V3 and the features declared in each plugin's `manifest.json`. 
 
@@ -31,7 +31,7 @@ With your Tresor daemon running, replace `RELEASE_TAG`, `ASSET`, and `CANONICAL_
 For example, the current API V3 bridge:
 
 ```powershell
-.\tresor.exe plugin install-url "https://github.com/Ladbaby/Tresor-plugins/releases/download/v1.0.3/tresorbot-bridge-1.0.0.json" --sha256 "d7cb6f75e661ebde20f3bdff7ac098bce4629a9399bbadccc7ee2d35faa558c2" --config "./config.yaml"
+.\tresor.exe plugin install-url "https://github.com/Ladbaby/Tresor-plugins/releases/download/v1.0.7/tresorbot-bridge-1.1.0.json" --sha256 "b91a168077566cc7ee273cb5b8b812d4fb4e69e88ea3cdf59202be55d8866f0e" --config "./config.yaml"
 ```
 
 The expected digest is the **canonical source digest emitted by Tresor**, not a checksum of the downloaded JSON file. Installation enables the plugin immediately; no permission approval or separate activation is needed. Add it to a routing rule's pipeline before it applies to requests.
